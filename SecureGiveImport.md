@@ -1,0 +1,47 @@
+## Summary
+
+This utility takes a given SecureGive export and imports the transactions into a Rock batch and ties the contributions to a matched person record.  There are block properties that allow some flexibility in how the tool behaves (such as which PersonAliasId to use for anonymous donations).
+
+## File Format
+
+I believe the XML file format we get from SecureGive is based on the "F1 export".  These are the fields that make up a record in the XML import file:
+
+* IndividualID - this should match the PersonAliasID of a Person in Rock. 
+* FundCode - this should match the ID of a FinancialAccount in Rock.
+* Amount - this is the Amount for the FinancialTransactionDetail record in Rock.
+* ReceivedDate - this is the TransactionDateTime for the FinancialTransaction record in Rock.
+* TransactionID - this is the TransactionCode for the FinancialTransaction record in Rock.
+* ReferenceNumber - store this in the Summary field of the FinancialTransactionDetail record in Rock.
+* ContributionType - 
+* ContributorName - combine with Amount and ReceivedDate and put into the Summary field of the FinancialTransaction record in Rock.
+
+```xml    
+    <?xml version="1.0" encoding="UTF-8"?>
+    <Donation>
+        <Gift>
+            <ChurchCode></ChurchCode>
+            <IndividualID></IndividualID>
+            <ContributorName></ContributorName>
+            <FundName>General Offering</FundName>
+            <FundCode>1</FundCode>
+            <ReceivedDate>2010-12-14T15:37:36</ReceivedDate>
+            <Amount>0.01</Amount>
+            <TransactionID>223435</TransactionID>
+            <ReferenceNumber>6054211</ReferenceNumber>
+            <ContributionType>Credit Card</ContributionType>
+        </Gift>
+        <Gift>
+            <ChurchCode></ChurchCode>
+            <IndividualID>9399</IndividualID>
+            <ContributorName>John Smith</ContributorName>
+            <FundName>General Offering</FundName>
+            <FundCode>1</FundCode>
+            <ReceivedDate>2010-12-16T12:09:24</ReceivedDate>
+            <Amount>1.00</Amount>
+            <TransactionID>223849</TransactionID>
+            <ReferenceNumber>6061363</ReferenceNumber>
+            <ContributionType>Credit Card</ContributionType>
+        </Gift>
+        ...
+    </Donation>
+```
