@@ -4,6 +4,9 @@ This utility takes a given SecureGive export and imports the transactions into a
 
 > NOTE: At the moment, there is a rather significant deficiency in that the FundCode ids in the export file must match the Rock Account Id.  We will be changing this to use a DefinedType with DefinedValues for mapping/finding matching values.
 
+The tool also requires that the person's Rock PersonAliasId be stored in the person's record in SecureGive.
+If a match can't be found, it will not import that transaction.
+
 ## Export/Import File Format
 
 I believe the XML file format we get from SecureGive is based on the "F1 export".  These are the fields that make up a record in the XML import file:
