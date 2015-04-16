@@ -11,7 +11,7 @@ If a match can't be found, it will not import that transaction.
 
 I believe the XML file format we get from SecureGive is based on the "F1 export".  These are the fields that make up a record in the XML import file:
 
-* IndividualID - this should match the PersonAliasID of a Person in Rock. 
+* IndividualID - this should match an AliasPersonId of a Person in Rock. Thankfully in Rock a person will always have that Id -- even after a merge happens (Yay!).  So once you've stitched a person's alias id to their SecureGive record you'll never need to worry about it again. 
 * FundCode - this should match the ID of a FinancialAccount in Rock.
 * Amount - this is the Amount for the FinancialTransactionDetail record in Rock.
 * ReceivedDate - this is the TransactionDateTime for the FinancialTransaction record in Rock.
