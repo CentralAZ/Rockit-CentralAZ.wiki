@@ -17,7 +17,7 @@ I believe the XML file format we get from SecureGive is based on the "F1 export"
 * ReceivedDate - this is the TransactionDateTime for the FinancialTransaction record in Rock.
 * TransactionID - this is the TransactionCode for the FinancialTransaction record in Rock.
 * ReferenceNumber - store this in the Summary field of the FinancialTransactionDetail record in Rock.
-* ContributionType - 
+* ContributionType - this must match one of the ["Tender Type"](http://rock/page/119?definedTypeId=10) values in your Rock DefinedTypes list.
 * ContributorName - combine with Amount and ReceivedDate and put into the Summary field of the FinancialTransaction record in Rock.
 
 ```xml    
